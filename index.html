@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Wonderworld Playground 🌈✨</title>
+  <!-- Playful fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Background Elements for Playful Sky/Space Effects -->
+  <div class="sky-elements">
+    <div id="sky-celestial" class="celestial-body" title="Click me to change time of day!">☀️</div>
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="cloud cloud-3">☁️</div>
+    <div class="star star-1">⭐</div>
+    <div class="star star-2">⭐</div>
+    <div class="star star-3">⭐</div>
+    <div class="star star-4">⭐</div>
+  </div>
+
+  <header class="app-header">
+    <div class="logo-container">
+      <span class="logo-emoji">🎨</span>
+      <h1 class="logo-text">Wonderworld <span class="accent-text">Playground</span></h1>
+    </div>
+
+    <!-- Controls Panel: Mute, Day/Night, Theme Toggle -->
+    <div class="controls-panel">
+      <!-- Background Music Loop Toggle -->
+      <button id="music-toggle" class="control-btn" title="Toggle Happy Music">
+        <span class="btn-icon">🎵</span>
+        <span class="btn-label">Music Off</span>
+      </button>
+      
+      <!-- SFX Toggle -->
+      <button id="sfx-toggle" class="control-btn active" title="Toggle Sound Effects">
+        <span class="btn-icon">🔊</span>
+        <span class="btn-label">SFX On</span>
+      </button>
+
+      <!-- Day/Night Toggle (Sun/Moon) -->
+      <button id="theme-toggle" class="control-btn theme-btn" title="Change to Night Time!">
+        <span class="btn-icon">☀️</span>
+        <span class="btn-label">Day Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Floating Mascot -->
+  <div id="mascot" class="mascot-container">
+    <div class="mascot-speech-bubble" id="mascot-bubble">Hi! Click me for a song! 🎶</div>
+    <div class="mascot-body">
+      <div class="mascot-eye eye-left"><div class="pupil"></div></div>
+      <div class="mascot-eye eye-right"><div class="pupil"></div></div>
+      <div class="mascot-blush"></div>
+      <div class="mascot-mouth"></div>
+      <div class="mascot-arms">
+        <div class="arm arm-left"></div>
+        <div class="arm arm-right"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Wrapper (Card style) -->
+  <main class="app-container">
+    <!-- Playful Navigation Tabs -->
+    <nav class="app-navigation">
+      <button class="nav-tab active" data-tab="soundboard">
+        <span class="tab-emoji">🎹</span>
+        <span class="tab-name">Soundboard</span>
+      </button>
+      <button class="nav-tab" data-tab="bubble">
+        <span class="tab-emoji">🎈</span>
+        <span class="tab-name">Bubble Pop</span>
+      </button>
+      <button class="nav-tab" data-tab="canvas">
+        <span class="tab-emoji">🎨</span>
+        <span class="tab-name">Magic Canvas</span>
+      </button>
+      <button class="nav-tab" data-tab="memory">
+        <span class="tab-emoji">🦁</span>
+        <span class="tab-name">Animal Match</span>
+      </button>
+      <button class="nav-tab" data-tab="puzzle">
+        <span class="tab-emoji">🧩</span>
+        <span class="tab-name">Animal Puzzle</span>
+      </button>
+    </nav>
+
+    <!-- Zone Area -->
+    <div class="zone-viewport">
+      
+      <!-- SOUNDBOARD ZONE -->
+      <section id="zone-soundboard" class="zone-content active">
+        <div class="zone-intro">
+          <h2>Tap & Create Playful Sounds! 🎹✨</h2>
+          <p>Press the keys to play happy melodies or create beats with the toggles!</p>
+        </div>
+        
+        <div class="soundboard-container">
+          <!-- Instrument Selector -->
+          <div class="instrument-selector">
+            <button class="instrument-btn active" data-inst="chime">🌟 Chime Piano</button>
+            <button class="instrument-btn" data-inst="marimba">🪵 Playful Marimba</button>
+            <button class="instrument-btn" data-inst="synth">👾 Space Synth</button>
+          </div>
+
+          <!-- Musical Keys -->
+          <div class="piano-keys-grid">
+            <!-- White Keys -->
+            <button class="piano-key white-key" data-note="C4" style="--key-color: #ff6b81;"><span class="keyboard-key">A</span><span class="note-label">Do</span></button>
+            <button class="piano-key white-key" data-note="D4" style="--key-color: #ff9f43;"><span class="keyboard-key">S</span><span class="note-label">Re</span></button>
+            <button class="piano-key white-key" data-note="E4" style="--key-color: #ffd200;"><span class="keyboard-key">D</span><span class="note-label">Mi</span></button>
+            <button class="piano-key white-key" data-note="F4" style="--key-color: #1dd1a1;"><span class="keyboard-key">F</span><span class="note-label">Fa</span></button>
+            <button class="piano-key white-key" data-note="G4" style="--key-color: #00d2d3;"><span class="keyboard-key">G</span><span class="note-label">Sol</span></button>
+            <button class="piano-key white-key" data-note="A4" style="--key-color: #54a0ff;"><span class="keyboard-key">H</span><span class="note-label">La</span></button>
+            <button class="piano-key white-key" data-note="B4" style="--key-color: #a29bfe;"><span class="keyboard-key">J</span><span class="note-label">Ti</span></button>
+            <button class="piano-key white-key" data-note="C5" style="--key-color: #ff79c6;"><span class="keyboard-key">K</span><span class="note-label">Do⁺</span></button>
+
+            <!-- Black Keys (placed absolutely) -->
+            <button class="piano-key black-key" data-note="C#4" style="left: calc(100% / 8 * 1 - 2.5%);"><span class="keyboard-key">W</span><span class="note-label">Do#</span></button>
+            <button class="piano-key black-key" data-note="D#4" style="left: calc(100% / 8 * 2 - 2.5%);"><span class="keyboard-key">E</span><span class="note-label">Re#</span></button>
+            <button class="piano-key black-key" data-note="F#4" style="left: calc(100% / 8 * 4 - 2.5%);"><span class="keyboard-key">T</span><span class="note-label">Fa#</span></button>
+            <button class="piano-key black-key" data-note="G#4" style="left: calc(100% / 8 * 5 - 2.5%);"><span class="keyboard-key">Y</span><span class="note-label">Sol#</span></button>
+            <button class="piano-key black-key" data-note="A#4" style="left: calc(100% / 8 * 6 - 2.5%);"><span class="keyboard-key">U</span><span class="note-label">La#</span></button>
+          </div>
+
+          <!-- Beat Loopers -->
+          <div class="beat-maker-box">
+            <h3>Add a Backing Beat 🥁</h3>
+            <div class="beat-controls">
+              <button class="beat-btn" data-beat="drums">🥁 Happy Drums</button>
+              <button class="beat-btn" data-beat="bass">🎸 Quirky Bass</button>
+              <button class="beat-btn" data-beat="perch">🔔 Ting-Ting</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUBBLE POPPER ZONE -->
+      <section id="zone-bubble" class="zone-content">
+        <div class="game-hud">
+          <div class="score-card">🎈 Score: <span id="bubble-score" class="hud-num">0</span></div>
+          <div class="score-card text-accent">🏆 High Score: <span id="bubble-highscore" class="hud-num">0</span></div>
+          <button id="bubble-restart" class="action-btn-small">🔄 Reset Game</button>
+        </div>
+
+        <div class="bubble-game-wrapper">
+          <canvas id="bubble-canvas"></canvas>
+          <div class="bubble-instructions-overlay" id="bubble-start-overlay">
+            <div class="overlay-card">
+              <div class="overlay-emoji">🎈🍿</div>
+              <h3>Bubble Pop Blast!</h3>
+              <p>Pop the floating bubbles before they float away! Watch out for rainbow bonus bubbles!</p>
+              <button id="start-bubble-btn" class="action-btn">Start Popping! 🚀</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAGIC CANVAS ZONE -->
+      <section id="zone-canvas" class="zone-content">
+        <div class="canvas-dashboard">
+          <!-- Canvas Toolbar -->
+          <div class="canvas-toolbar">
+            <!-- Brush sizes -->
+            <div class="tool-section">
+              <h4>Brush Size 🖌️</h4>
+              <div class="brush-sizes">
+                <button class="brush-size-btn active" data-size="8" style="--dot-size: 8px;"></button>
+                <button class="brush-size-btn" data-size="16" style="--dot-size: 14px;"></button>
+                <button class="brush-size-btn" data-size="28" style="--dot-size: 20px;"></button>
+              </div>
+            </div>
+
+            <!-- Drawing Colors -->
+            <div class="tool-section">
+              <h4>Colors 🎨</h4>
+              <div class="color-palette">
+                <button class="color-btn active" data-color="#ff4757" style="background-color: #ff4757;"></button>
+                <button class="color-btn" data-color="#ffa502" style="background-color: #ffa502;"></button>
+                <button class="color-btn" data-color="#eccc68" style="background-color: #eccc68;"></button>
+                <button class="color-btn" data-color="#2ed573" style="background-color: #2ed573;"></button>
+                <button class="color-btn" data-color="#1e90ff" style="background-color: #1e90ff;"></button>
+                <button class="color-btn" data-color="#9b59b6" style="background-color: #9b59b6;"></button>
+                <button class="color-btn rainbow-brush" data-color="rainbow" title="Rainbow Brush!"></button>
+                <button class="color-btn eraser-brush" data-color="#ffffff" title="Eraser 🧼"></button>
+              </div>
+            </div>
+
+            <!-- Stickers Stamps -->
+            <div class="tool-section">
+              <h4>Cute Stamps ⭐</h4>
+              <div class="sticker-palette">
+                <button class="sticker-btn" data-sticker="⭐">⭐</button>
+                <button class="sticker-btn" data-sticker="❤️">❤️</button>
+                <button class="sticker-btn" data-sticker="🌈">🌈</button>
+                <button class="sticker-btn" data-sticker="🐱">🐱</button>
+                <button class="sticker-btn" data-sticker="🦄">🦄</button>
+                <button class="sticker-btn" data-sticker="🦖">🦖</button>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="tool-section actions-section">
+              <button id="canvas-clear" class="action-btn-danger">🧼 Clear Board</button>
+              <button id="canvas-save" class="action-btn">💾 Save Masterpiece</button>
+            </div>
+          </div>
+
+          <!-- Active Canvas Container -->
+          <div class="canvas-container">
+            <canvas id="magic-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANIMAL MATCH ZONE -->
+      <section id="zone-memory" class="zone-content">
+        <div class="game-hud">
+          <div class="score-card">⭐ Matches: <span id="memory-matches" class="hud-num">0 / 8</span></div>
+          <div class="score-card">⏱️ Time: <span id="memory-timer" class="hud-num">0s</span></div>
+          <button id="memory-restart" class="action-btn-small">🔄 New Game</button>
+        </div>
+
+        <div class="memory-game-wrapper">
+          <div class="memory-grid" id="memory-cards-grid">
+            <!-- Cards will be generated dynamically by JS -->
+          </div>
+          
+          <!-- Victory Overlay -->
+          <div class="memory-victory-overlay id-hidden" id="memory-victory">
+            <div class="victory-card">
+              <div class="victory-stars">⭐⭐⭐</div>
+              <h3>Wonderful Job! 🦁🐯</h3>
+              <p>You matched all the animals in <span id="victory-time-taken">0</span> seconds!</p>
+              <button id="victory-restart-btn" class="action-btn">Play Again! 🌟</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANIMAL PUZZLE ZONE -->
+      <section id="zone-puzzle" class="zone-content">
+        <div class="game-hud">
+          <div class="score-card">👣 Moves: <span id="puzzle-moves" class="hud-num">0</span></div>
+          <div class="score-card">⏱️ Time: <span id="puzzle-timer" class="hud-num">0s</span></div>
+          <button id="puzzle-restart" class="action-btn-small">🔄 Reset Game</button>
+        </div>
+
+        <!-- Puzzle Game Settings & Interface -->
+        <div class="puzzle-controls">
+          <div class="puzzle-difficulty-selector">
+            <button class="difficulty-btn active" data-difficulty="easy">🟡 Easy (2x2)</button>
+            <button class="difficulty-btn" data-difficulty="medium">🟠 Medium (3x3)</button>
+            <button class="difficulty-btn" data-difficulty="hard">🔴 Hard (4x4)</button>
+          </div>
+          
+          <div class="puzzle-animal-selector">
+            <button class="animal-thumb-btn active" data-animal="lion" title="Lion 🦁">🦁</button>
+            <button class="animal-thumb-btn" data-animal="panda" title="Panda 🐼">🐼</button>
+            <button class="animal-thumb-btn" data-animal="elephant" title="Elephant 🐘">🐘</button>
+            <button class="animal-thumb-btn" data-animal="dino" title="Dino 🦖">🦖</button>
+            <button class="animal-thumb-btn" data-animal="monkey" title="Monkey 🐵">🐵</button>
+            <button class="animal-thumb-btn" data-animal="koala" title="Koala 🐨">🐨</button>
+            <button class="animal-thumb-btn" data-animal="tiger" title="Tiger 🐯">🐯</button>
+            <button class="animal-thumb-btn" data-animal="giraffe" title="Giraffe 🦒">🦒</button>
+            <button class="animal-thumb-btn" data-animal="hippo" title="Hippo 🦛">🦛</button>
+            <button class="animal-thumb-btn" data-animal="zebra" title="Zebra 🦓">🦓</button>
+            <button class="animal-thumb-btn" data-animal="rabbit" title="Rabbit 🐰">🐰</button>
+            <button class="animal-thumb-btn" data-animal="cat" title="Cat 🐱">🐱</button>
+            <button class="animal-thumb-btn" data-animal="dog" title="Dog 🐶">🐶</button>
+            <button class="animal-thumb-btn" data-animal="fox" title="Fox 🦊">🦊</button>
+            <button class="animal-thumb-btn" data-animal="bear" title="Bear 🐻">🐻</button>
+            <button class="animal-thumb-btn" data-animal="owl" title="Owl 🦉">🦉</button>
+          </div>
+        </div>
+
+        <div class="puzzle-game-wrapper">
+          <div class="puzzle-board" id="puzzle-board-grid">
+            <!-- Puzzle blocks will be generated dynamically by JS -->
+          </div>
+          
+          <!-- Victory Overlay -->
+          <div class="puzzle-victory-overlay id-hidden" id="puzzle-victory">
+            <div class="victory-card">
+              <div class="victory-stars">⭐⭐⭐</div>
+              <h3>Fantastic Job! 🧩✨</h3>
+              <p>You completed the puzzle in <span id="puzzle-victory-time">0</span> seconds and <span id="puzzle-victory-moves">0</span> moves!</p>
+              <button id="puzzle-victory-restart-btn" class="action-btn">Play Again! 🌟</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Helper and Reference -->
+        <div class="puzzle-helper-area">
+          <div class="puzzle-help-options">
+            <label class="help-checkbox-label">
+              <input type="checkbox" id="puzzle-show-numbers">
+              <span class="checkbox-text">Show Numbers 🔢</span>
+            </label>
+          </div>
+          <div class="puzzle-reference-box">
+            <h4>Reference Image 👁️</h4>
+            <div class="reference-image-frame">
+              <img id="puzzle-reference-img" src="/lion.png" alt="Reference Animal">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Made with love & magic ✨ for kids of all ages!</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
